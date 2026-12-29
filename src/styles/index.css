@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens from the official Figma file.
+ * Colors are measured from the swatch fills on the "Colors" page: some of the
+ * hex labels printed there (e.g. Primary/500 "#0099FF") do not match the fill
+ * that the Hi-Fi frames use (#0090FF).
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-primary-50: #e2f2ff;
+  --color-primary-100: #b9ddff;
+  --color-primary-200: #8bc8ff;
+  --color-primary-300: #56b2ff;
+  --color-primary-400: #299fff;
+  --color-primary-500: #0090ff;
+  --color-primary-600: #0082fe;
+  --color-primary-700: #106eea;
+  --color-primary-800: #185cd7;
+  --color-primary-900: #1e3bb9;
+
+  --color-dark-50: #e5e7eb;
+  --color-dark-100: #bec5cc;
+  --color-dark-200: #979da9;
+  --color-dark-300: #6d7989;
+  --color-dark-400: #536071;
+  --color-dark-500: #37485a;
+  --color-dark-600: #2c3c4d;
+  --color-dark-700: #1f2b39;
+  --color-dark-800: #111b26;
+  --color-dark-900: #000211;
+
+  --color-gray-1: #333333;
+  --color-gray-2: #4f4f4f;
+  --color-gray-3: #828282;
+  --color-gray-4: #bdbdbd;
+  --color-gray-5: #e0e0e0;
+  --color-gray-6: #f2f2f2;
+
+  /* Home banner. The darker shade sits behind the white text for contrast. */
+  --color-banner: #00caa4;
+  --color-banner-dark: #007d68;
+
+  --color-error-50: #ffeaed;
+  --color-error-100: #ffc9ce;
+  --color-error-300: #e8676c;
+  --color-error-500: #f72c25;
+  --color-error-700: #d90e21;
+  --color-error-900: #ba000d;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Nunito Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  /* Article headline on the detail page. */
+  --font-title: 'Sora Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  /* Hero headline and section titles. Card titles, nav and body use text-base. */
+  --text-hero: 2.25rem;
+  --text-hero--line-height: 1.3;
+  --text-section: 1.5rem;
+  --text-section--line-height: 1.3;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-dark-700 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-bold;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Figma frame: 1440px wide with 72px side padding. */
+@utility container-page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @variant md {
+    padding-inline: 2rem;
+  }
+
+  @variant xl {
+    padding-inline: 4.5rem;
+  }
+}
