@@ -85,6 +85,17 @@ describe('normalizeItem', () => {
   })
 
   it.each([
+    ['market', 'ekonomi'],
+    ['tech', 'teknologi'],
+    ['lifestyle', 'gaya-hidup'],
+    ['news', 'terbaru'],
+  ])('maps the CNBC section %s to %s', (section, category) => {
+    const latest: Feed = { ...feed, source: 'cnbc', category: 'terbaru' }
+    const item = { title: 'A', link: `https://www.cnbcindonesia.com/${section}/1/a` }
+    expect(normalizeItem(item, latest)?.category).toBe(category)
+  })
+
+  it.each([
     { link },
     { title: 'A' },
     { title: 'A', link: 'javascript:alert(1)' },

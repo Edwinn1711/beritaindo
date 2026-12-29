@@ -11,6 +11,27 @@
     />
     <link rel="preconnect" href="https://berita-indo-api-next.vercel.app" crossorigin />
     <link rel="preconnect" href="https://api-berita-indonesia-iota.vercel.app" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BeritaIndo" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="BeritaIndo: Informasi Terpercaya, Indonesia Maju" />
+    <meta
+      property="og:description"
+      content="Berita terbaru dari CNN Indonesia, CNBC Indonesia, ANTARA News, Republika, dan SINDOnews."
+    />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo BeritaIndo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Before the first paint, so a dark page never flashes white.
+      try {
+        if (JSON.parse(localStorage.getItem('beritaindo:theme')) === 'dark') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {}
+    </script>
     <title>BeritaIndo</title>
   </head>
   <body>

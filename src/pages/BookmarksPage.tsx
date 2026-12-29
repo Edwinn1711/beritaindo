@@ -8,7 +8,7 @@ import { NewsList } from '@/components/news/NewsList'
 import { PopularSidebar } from '@/components/news/PopularSidebar'
 import { useBookmarks } from '@/hooks/useBookmarks'
 
-export function BookmarksPage() {
+export default function BookmarksPage() {
   const bookmarks = useBookmarks()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const lastCount = useRef(bookmarks.length)
@@ -30,11 +30,11 @@ export function BookmarksPage() {
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="mt-6 text-hero text-gray-1 outline-none lg:mt-10"
+        className="mt-6 text-hero text-ink outline-none lg:mt-10"
       >
         Berita Tersimpan
       </h1>
-      <p className="mt-2 mb-12 text-dark-400">
+      <p className="mt-2 mb-12 text-muted">
         {bookmarks.length > 0 && `${bookmarks.length} berita. `}
         Tersimpan hanya di browser ini.
       </p>

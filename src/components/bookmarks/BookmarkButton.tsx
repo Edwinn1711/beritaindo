@@ -27,7 +27,7 @@ export function BookmarkButton({ news, className, hasLabel = false }: BookmarkBu
       aria-pressed={isSaved}
       aria-label={hasLabel ? undefined : `Simpan berita: ${news.title}`}
       onClick={() => showToast(MESSAGES[toggleBookmark(news)])}
-      className={`${className} ${isSaved ? 'text-primary-700' : 'text-gray-1 hover:text-primary-700'}`}
+      className={`${className} ${isSaved ? 'text-link' : 'text-ink hover:text-link'}`}
     >
       <Bookmark aria-hidden="true" className={`size-5 ${isSaved ? 'fill-current' : ''}`} />
       {hasLabel && 'Simpan'}

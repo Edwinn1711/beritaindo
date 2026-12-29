@@ -9,9 +9,9 @@ export function NewsMeta({ label, publishedAt }: { label: string; publishedAt: s
   return (
     <div className="overflow-hidden text-sm">
       <p className="-ml-5 flex flex-wrap">
-        <span className={`${ITEM} font-semibold text-primary-700`}>{label}</span>
+        <span className={`${ITEM} font-semibold text-link`}>{label}</span>
         {publishedAt && (
-          <time dateTime={publishedAt} className={`${ITEM} text-dark-400`}>
+          <time dateTime={publishedAt} className={`${ITEM} text-muted`}>
             {formatDate(publishedAt)}
           </time>
         )}

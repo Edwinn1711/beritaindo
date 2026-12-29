@@ -9,7 +9,7 @@ export function CategoryBanner({ category, image }: { category: Category; image?
         <NewsImage
           src={image}
           priority
-          className="absolute inset-y-0 right-0 -z-20 h-full w-full object-[50%_20%] sm:w-3/5"
+          className="absolute inset-y-0 right-0 -z-20 h-full w-full [&>img]:object-[50%_20%] sm:w-3/5"
         />
       )}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-primary-800 from-40% to-primary-800/30 max-sm:from-primary-800/85 max-sm:to-primary-800/85" />

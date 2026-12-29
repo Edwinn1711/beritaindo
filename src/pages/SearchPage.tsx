@@ -13,7 +13,7 @@ import { SearchBox } from '@/components/search/SearchBox'
 import { useAllNews } from '@/hooks/useNews'
 import { MIN_QUERY_LENGTH, searchNews } from '@/utils/searchNews'
 
-export function SearchPage() {
+export default function SearchPage() {
   const [params, setParams] = useSearchParams()
   const query = (params.get('q') ?? '').trim()
   const hasQuery = query.length >= MIN_QUERY_LENGTH
@@ -54,13 +54,13 @@ export function SearchPage() {
     <div className="container-page py-8 lg:pb-32 xl:pt-17">
       <PageTitle title={hasQuery ? `Pencarian: ${query}` : 'Pencarian'} />
       <Breadcrumb items={[{ label: 'Pencarian' }]} />
-      <h1 className="mt-6 text-[1.75rem] leading-[1.3] break-words text-gray-1 sm:text-hero lg:mt-10">
+      <h1 className="mt-6 text-[1.75rem] leading-[1.3] break-words text-ink sm:text-hero lg:mt-10">
         {hasQuery ? `Hasil Pencarian untuk “${query}”` : 'Pencarian'}
       </h1>
       <div className="mt-6 lg:max-w-[53.375rem]">
         <SearchBox query={query} onSearch={handleSearch} />
       </div>
-      <p role="status" className="mt-3 mb-12 min-h-6 text-dark-400">
+      <p role="status" className="mt-3 mb-12 min-h-6 text-muted">
         {hasQuery && state.status === 'loading' && 'Memuat berita...'}
         {data &&
           (hasQuery

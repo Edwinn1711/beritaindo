@@ -4,7 +4,7 @@ import type { News } from '@/types/news'
 import { showToast } from '@/utils/toast'
 
 const BUTTON =
-  'inline-flex h-11 items-center gap-2 rounded-lg border border-dark-50 px-4 font-medium transition-colors hover:bg-primary-50'
+  'inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 font-medium transition-colors hover:bg-tint'
 
 async function copyLink(url: string) {
   try {
@@ -35,7 +35,7 @@ export function ArticleActions({ news }: { news: News }) {
         <button
           type="button"
           onClick={() => share(news.title, url)}
-          className={`${BUTTON} text-gray-1 hover:text-primary-700`}
+          className={`${BUTTON} text-ink hover:text-link`}
         >
           <Share2 aria-hidden="true" className="size-5" />
           Bagikan
@@ -44,7 +44,7 @@ export function ArticleActions({ news }: { news: News }) {
       <button
         type="button"
         onClick={() => copyLink(url)}
-        className={`${BUTTON} text-gray-1 hover:text-primary-700`}
+        className={`${BUTTON} text-ink hover:text-link`}
       >
         <Link2 aria-hidden="true" className="size-5" />
         Salin Tautan

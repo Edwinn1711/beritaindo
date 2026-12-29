@@ -1,4 +1,4 @@
-import { findCategory } from '@/constants/categories'
+import { type CategorySlug, findCategory } from '@/constants/categories'
 import { isPublisherUrl } from '@/constants/sources'
 import type { Feed } from '@/services/api/feeds'
 import type { News } from '@/types/news'
@@ -54,6 +54,20 @@ function toIsoDate(value: unknown): string | null {
   return date && !Number.isNaN(date.getTime()) ? date.toISOString() : null
 }
 
+// CNBC's own section names, matching the feeds that each category uses.
+const CNBC_SECTIONS: Partial<Record<string, CategorySlug>> = {
+  market: 'ekonomi',
+  tech: 'teknologi',
+  lifestyle: 'gaya-hidup',
+}
+
+/** CNN and CNBC links start with the section, which says more than "terbaru". */
+function findSection(url: URL, feed: Feed): CategorySlug | undefined {
+  if (feed.category !== 'terbaru') return undefined
+  const section = url.pathname.split('/')[1]
+  return feed.source === 'cnbc' ? CNBC_SECTIONS[section] : findCategory(section)?.slug
+}
+
 /** Returns null for items without a title or a link to a known publisher. */
 export function normalizeItem(item: unknown, feed: Feed): News | null {
   if (!isObject(item)) return null
@@ -61,9 +75,6 @@ export function normalizeItem(item: unknown, feed: Feed): News | null {
   const url = parseUrl(item.link)
   if (!title || !url || !isPublisherUrl(url)) return null
   url.hash = ''
-
-  // CNN links start with the section, which is more useful than "terbaru".
-  const section = feed.category === 'terbaru' ? findCategory(url.pathname.split('/')[1]) : undefined
 
   return {
     id: encodeArticleId(url.href),
@@ -73,6 +84,6 @@ export function normalizeItem(item: unknown, feed: Feed): News | null {
     image: toImage(item),
     publishedAt: toIsoDate(item.isoDate ?? item.pubDate),
     source: feed.source,
-    category: section?.slug ?? feed.category,
+    category: findSection(url, feed) ?? feed.category,
   }
 }

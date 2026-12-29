@@ -33,14 +33,14 @@ export function ArticleContent({ news }: { news: News }) {
 
   return (
     <article>
-      <h1 className="font-title text-[1.625rem] leading-[1.3] font-semibold text-gray-1 sm:text-[2.25rem] sm:leading-[1.25]">
+      <h1 className="font-title text-[1.625rem] leading-[1.3] font-semibold text-ink sm:text-[2.25rem] sm:leading-[1.25]">
         {news.title}
       </h1>
-      <p className="mt-4 flex flex-wrap items-center gap-x-3 text-sm text-dark-400 sm:mt-6 sm:gap-x-4 sm:text-base">
+      <p className="mt-4 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:mt-6 sm:gap-x-4 sm:text-base">
         {category && (
           <Link
             to={`/category/${category.slug}`}
-            className="font-semibold text-primary-700 hover:underline"
+            className="font-semibold text-link hover:underline"
           >
             {category.label}
           </Link>
@@ -66,10 +66,10 @@ export function ArticleContent({ news }: { news: News }) {
           priority
           className="aspect-[854/534] w-full rounded-[1.25rem]"
         />
-        {news.image && <figcaption className="mt-3 text-dark-400">Gambar: {source}</figcaption>}
+        {news.image && <figcaption className="mt-3 text-muted">Gambar: {source}</figcaption>}
       </figure>
 
-      <div className="mt-10 leading-[1.625] text-dark-500 xl:mt-18">
+      <div className="mt-10 leading-[1.625] text-dark-500 dark:text-body xl:mt-18">
         {summary && <p className="mb-6 text-lg">{summary}</p>}
         <p className="mb-5">
           {summary

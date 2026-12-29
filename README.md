@@ -6,12 +6,14 @@ Situs ini sepenuhnya frontend: berita diambil langsung dari API publik oleh brow
 
 ## Fitur
 
-- Homepage dengan carousel berita utama, Berita Terpopuler, dan grid berita dengan pagination
+- Homepage dengan carousel berita utama yang bergeser otomatis, Berita Terpopuler, shortcut kategori, grid berita dengan pagination, dan section per kategori
 - Delapan kategori: Terbaru, Nasional, Internasional, Ekonomi, Olahraga, Teknologi, Hiburan, Gaya Hidup
 - Halaman detail dengan ringkasan, link ke penerbit, komentar lokal, dan berita terkait
 - Pencarian judul dan ringkasan, dengan kata kunci tersimpan di URL
 - Simpan berita di `localStorage`
 - Bagikan lewat Web Share API, atau salin tautan
+- Mode gelap, dengan pilihan yang tersimpan di browser
+- Animasi ringan yang mati jika pengguna memilih gerak dikurangi
 - State loading, error, kosong, dan halaman 404
 - Responsif mulai dari lebar 320px
 
@@ -64,6 +66,8 @@ Tampilan Home dan Detail mengikuti [file Figma](https://www.figma.com/design/8S0
 
 - Banner iklan dan newsletter diganti ajakan media sosial dan pencarian, karena tidak ada backend.
 - Komentar hanya tersimpan di browser pembaca.
+- Homepage punya tambahan shortcut kategori, section per kategori, dan badge di berita utama. Urutan bagian dari Figma tetap.
+- Mode gelap tidak ada di Figma. Tampilan awal selalu terang.
 - Tombol dan link kecil memakai biru yang lebih tua dari palet yang sama agar teksnya terbaca.
 
 ## Struktur
@@ -87,6 +91,8 @@ src/
 3. Klik **Deploy**. Pengaturan build terbaca otomatis.
 
 [`vercel.json`](vercel.json) mengarahkan semua alamat ke `index.html`, sehingga refresh dan link langsung seperti `/category/nasional` tidak menghasilkan 404.
+
+Alamat gambar pratinjau link diisi saat build dari `VERCEL_PROJECT_PRODUCTION_URL`, yang disediakan Vercel. Pratinjaunya sama untuk semua halaman, karena situs statis tidak bisa membuat pratinjau per berita.
 
 ## Hak cipta
 

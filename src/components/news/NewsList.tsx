@@ -15,7 +15,7 @@ export function NewsList({ label, articles }: { label: string; articles?: News[]
 
   return (
     <section id={ANCHOR} aria-label={label} className="scroll-mt-24 xl:scroll-mt-36">
-      <ul className="divide-y divide-dark-50">
+      <ul className="divide-y divide-line">
         {articles
           ? articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((news) => (
               <li key={news.id} className="py-6 first:pt-0">

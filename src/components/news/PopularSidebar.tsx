@@ -29,17 +29,17 @@ export function PopularSidebar({ excludeId }: { excludeId?: string }) {
         title="Berita Terpopuler"
         note="Pilihan redaksi ANTARA News, bukan berdasarkan jumlah pembaca"
       />
-      <ol className="mt-12 divide-y divide-dark-50">
+      <ol className="mt-12 divide-y divide-line">
         {articles
           ? articles.map((news, index) => (
               <li key={news.id} className={ITEM}>
                 <article className="group relative flex gap-4">
-                  <span className="absolute -top-4 -left-2 z-10 grid size-9 place-items-center rounded-full bg-dark-700 font-semibold text-white xl:-left-3">
+                  <span className="absolute -top-4 -left-2 z-10 grid size-9 place-items-center rounded-full bg-dark-700 dark:bg-primary-700 font-semibold text-white xl:-left-3">
                     {index + 1}
                   </span>
                   <NewsImage src={news.image} className={THUMBNAIL} />
                   <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 xl:pb-3">
-                    <h3 className="line-clamp-3 leading-[1.375] text-gray-1 group-hover:text-primary-700">
+                    <h3 className="line-clamp-3 leading-[1.375] text-ink group-hover:text-link">
                       <Link to={`/news/${news.id}`} className="after:absolute after:inset-0">
                         {news.title}
                       </Link>

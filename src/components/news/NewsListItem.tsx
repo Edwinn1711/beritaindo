@@ -17,18 +17,18 @@ export function NewsListItem({ news }: { news: News }) {
     <article className="group relative flex gap-4 sm:gap-6">
       <NewsImage src={news.image} className={THUMBNAIL} />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 sm:gap-3">
-        <h2 className="line-clamp-3 font-sans leading-[1.5] font-semibold text-gray-1 group-hover:text-primary-700 sm:text-lg">
+        <h2 className="line-clamp-3 font-sans leading-[1.5] font-semibold text-ink group-hover:text-link sm:text-lg">
           {/* The link covers the whole row. */}
           <Link to={`/news/${news.id}`} className="after:absolute after:inset-0">
             {news.title}
           </Link>
         </h2>
-        {summary && <p className="line-clamp-2 text-dark-400 max-sm:hidden">{summary}</p>}
+        {summary && <p className="line-clamp-2 text-muted max-sm:hidden">{summary}</p>}
         <NewsMeta label={SOURCES[news.source].name} publishedAt={news.publishedAt} />
       </div>
       <BookmarkButton
         news={news}
-        className="relative z-10 -mr-2 grid size-10 shrink-0 place-items-center self-start rounded-lg transition-colors hover:bg-primary-50 max-sm:-ml-3"
+        className="relative z-10 -mr-2 grid size-10 shrink-0 place-items-center self-start rounded-lg transition-colors hover:bg-tint max-sm:-ml-3"
       />
     </article>
   )

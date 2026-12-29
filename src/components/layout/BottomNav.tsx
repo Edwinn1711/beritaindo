@@ -12,7 +12,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi bawah"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-dark-50 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid h-16 grid-cols-3">
         {ITEMS.map(({ to, label, icon: Icon }) => (
@@ -22,7 +22,7 @@ export function BottomNav() {
               end
               className={({ isActive }) =>
                 `flex h-full flex-col items-center justify-center gap-1 text-xs outline-offset-[-2px] ${
-                  isActive ? 'font-semibold text-primary-700' : 'font-medium text-dark-400'
+                  isActive ? 'font-semibold text-link' : 'font-medium text-muted'
                 }`
               }
             >

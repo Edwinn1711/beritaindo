@@ -18,8 +18,8 @@ export function SearchForm({ variant }: { variant: 'outline' | 'solid' }) {
       role="search"
       aria-label={variant === 'outline' ? 'Pencarian berita' : 'Pencarian di footer'}
       onSubmit={handleSubmit}
-      className={`flex items-center rounded-lg bg-white pr-2 ${
-        variant === 'outline' ? 'h-15 border border-dark-50' : 'h-16'
+      className={`flex items-center rounded-lg bg-raised pr-2 ${
+        variant === 'outline' ? 'h-15 border border-line' : 'h-16'
       }`}
     >
       <label htmlFor={id} className="sr-only">
@@ -31,14 +31,14 @@ export function SearchForm({ variant }: { variant: 'outline' | 'solid' }) {
         type="search"
         required
         placeholder="Cari di sini..."
-        className="h-full min-w-0 flex-1 rounded-lg px-4 text-gray-1 placeholder:text-dark-300"
+        className="h-full min-w-0 flex-1 rounded-lg px-4 text-ink placeholder:text-subtle"
       />
       <button
         type="submit"
         aria-label="Cari"
         className={`grid shrink-0 place-items-center transition-colors ${
           variant === 'outline'
-            ? 'size-11 rounded-md text-gray-1 hover:text-primary-700'
+            ? 'size-11 rounded-md text-ink hover:text-link'
             : 'size-12 rounded-lg bg-primary-500 text-white hover:bg-primary-700'
         }`}
       >

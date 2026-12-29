@@ -10,7 +10,7 @@ function Avatar() {
   return (
     <span
       aria-hidden="true"
-      className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-700 sm:size-14"
+      className="grid size-10 shrink-0 place-items-center rounded-lg bg-tint text-link sm:size-14"
     >
       <User className="size-6" />
     </span>
@@ -45,7 +45,7 @@ export function Comments({ articleKey }: { articleKey: string }) {
       />
       <form
         onSubmit={handleSubmit}
-        className="mt-10 flex gap-4 border-b border-dark-50 pb-6 sm:px-6 xl:mt-15"
+        className="mt-10 flex gap-4 border-b border-line pb-6 sm:px-6 xl:mt-15"
       >
         <Avatar />
         <div className="min-w-0 flex-1">
@@ -60,13 +60,13 @@ export function Comments({ articleKey }: { articleKey: string }) {
             required
             placeholder="Tulis komentar Anda..."
             aria-describedby={`${id}-count`}
-            className="block h-41 w-full resize-y rounded-lg border border-dark-50 p-4 text-gray-1 placeholder:text-dark-300"
+            className="block h-41 w-full resize-y rounded-lg border border-line p-4 text-ink placeholder:text-subtle"
           />
-          <p id={`${id}-count`} className="mt-2 text-right text-sm text-dark-400">
+          <p id={`${id}-count`} className="mt-2 text-right text-sm text-muted">
             {text.length}/{MAX_LENGTH}
           </p>
           {hasFailed && (
-            <p role="alert" className="mb-3 text-error-700">
+            <p role="alert" className="mb-3 text-error-700 dark:text-error-300">
               Komentar tidak dapat disimpan. Penyimpanan browser penuh atau diblokir.
             </p>
           )}
@@ -79,22 +79,22 @@ export function Comments({ articleKey }: { articleKey: string }) {
         </div>
       </form>
 
-      <ul aria-label="Daftar komentar" className="divide-y divide-dark-50">
+      <ul aria-label="Daftar komentar" className="divide-y divide-line">
         {comments.map((comment) => (
           <li key={comment.id} className="flex gap-4 py-8 sm:px-6">
             <Avatar />
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-x-3 text-sm text-dark-400">
-                <span className="font-semibold text-dark-500">Anda</span>
+              <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+                <span className="font-semibold text-dark-500 dark:text-body">Anda</span>
                 <time dateTime={comment.createdAt}>{formatLocalDateTime(comment.createdAt)}</time>
               </p>
-              <p className="mt-2 leading-[1.625] break-words whitespace-pre-line text-gray-1">
+              <p className="mt-2 leading-[1.625] break-words whitespace-pre-line text-ink">
                 {comment.text}
               </p>
               <button
                 type="button"
                 onClick={() => apply(removeComment(articleKey, comment.id))}
-                className="mt-3 text-primary-700 hover:underline"
+                className="mt-3 text-link hover:underline"
               >
                 Hapus
               </button>

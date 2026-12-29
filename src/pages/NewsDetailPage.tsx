@@ -15,7 +15,7 @@ import { useArticle } from '@/hooks/useNews'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { decodeArticleId, getArticleKey } from '@/utils/articleId'
 
-export function NewsDetailPage() {
+export default function NewsDetailPage() {
   const { id = '' } = useParams()
   const url = decodeArticleId(id)
   return url ? <NewsDetail url={url} /> : <NotFoundPage />
@@ -52,14 +52,14 @@ function NewsDetail({ url }: { url: string }) {
           )}
           {news === null && (
             <div className="flex flex-col items-center py-16 text-center">
-              <Newspaper aria-hidden="true" className="size-14 text-dark-300" />
-              <h1 className="mt-4 text-section text-gray-1">Berita Tidak Lagi Tersedia</h1>
-              <p className="mt-2 mb-6 max-w-md text-dark-400">
+              <Newspaper aria-hidden="true" className="size-14 text-subtle" />
+              <h1 className="mt-4 text-section text-ink">Berita Tidak Lagi Tersedia</h1>
+              <p className="mt-2 mb-6 max-w-md text-muted">
                 Berita ini sudah tidak ada di daftar berita terbaru. Artikel aslinya mungkin masih
                 dapat dibuka di situs penerbit.
               </p>
               {publisherLink}
-              <Link to="/" className="mt-5 text-primary-700 hover:underline">
+              <Link to="/" className="mt-5 text-link hover:underline">
                 Kembali ke Beranda
               </Link>
             </div>

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Logo } from '@/components/common/Logo'
 import { CATEGORIES } from '@/constants/categories'
+import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { SITE_NAME } from '@/constants/site'
 import { useScrolled } from '@/hooks/useScrolled'
 
@@ -32,14 +33,14 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [isMenuOpen])
 
-  const iconColor = isScrolled ? 'hover:bg-white/15' : 'hover:bg-primary-50 hover:text-primary-700'
+  const iconColor = isScrolled ? 'hover:bg-white/15' : 'hover:bg-tint hover:text-link'
 
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         isScrolled
-          ? 'border-primary-500 bg-primary-500 text-white contrast-more:bg-primary-700 [--logo-text:var(--color-white)] [&_:focus-visible]:outline-white'
-          : 'border-gray-6 bg-white text-dark-400 [--logo-text:var(--color-dark-700)]'
+          ? 'border-primary-500 bg-primary-500 text-white contrast-more:bg-primary-700 dark:border-line dark:bg-raised [--logo-text:var(--color-white)] [&_:focus-visible]:outline-white'
+          : 'border-gray-6 bg-surface text-muted [--logo-text:var(--color-dark-700)] dark:border-line dark:[--logo-text:var(--color-white)]'
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between xl:h-26">
@@ -65,8 +66,8 @@ export function Header() {
                         return isActive ? 'font-bold' : 'font-medium hover:underline'
                       }
                       return isActive
-                        ? 'font-semibold text-primary-700'
-                        : 'font-medium hover:text-primary-700'
+                        ? 'font-semibold text-link'
+                        : 'font-medium hover:text-link'
                     }}
                   >
                     {label}
@@ -92,6 +93,7 @@ export function Header() {
             >
               <Bookmark aria-hidden="true" className="size-5" />
             </Link>
+            <ThemeToggle className={`${ICON_BUTTON} ${iconColor}`} />
             <button
               ref={menuButtonRef}
               type="button"
@@ -115,7 +117,7 @@ export function Header() {
         id="mobile-menu"
         aria-label="Navigasi seluler"
         hidden={!isMenuOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-gray-6 bg-white text-dark-400 shadow-lg xl:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-gray-6 bg-raised text-muted dark:border-line shadow-lg xl:hidden"
       >
         <ul className="container-page grid py-3 sm:grid-cols-2">
           {NAV_ITEMS.map(({ to, label }) => (
@@ -125,8 +127,8 @@ export function Header() {
                 end
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `block rounded-lg px-3 py-3 outline-offset-[-2px] focus-visible:outline-primary-700! ${
-                    isActive ? 'bg-primary-50 font-semibold text-primary-800' : 'font-medium'
+                  `block rounded-lg px-3 py-3 outline-offset-[-2px] focus-visible:outline-link! ${
+                    isActive ? 'bg-tint font-semibold text-primary-800 dark:text-link' : 'font-medium'
                   }`
                 }
               >

@@ -1,15 +1,20 @@
 import { ErrorState } from '@/components/common/ErrorState'
 import { PageTitle } from '@/components/common/PageTitle'
+import { Reveal } from '@/components/common/Reveal'
+import { CategorySection } from '@/components/home/CategorySection'
+import { CategoryShortcuts } from '@/components/home/CategoryShortcuts'
 import { HeroCarousel, HeroSkeleton } from '@/components/home/HeroCarousel'
 import { PopularNews } from '@/components/home/PopularNews'
 import { RecommendedNews } from '@/components/home/RecommendedNews'
 import { SocialBanner } from '@/components/home/SocialBanner'
+import type { CategorySlug } from '@/constants/categories'
 import { SITE_NAME, SITE_TAGLINE } from '@/constants/site'
 import { useCategoryNews, useTopNews } from '@/hooks/useNews'
 import type { News } from '@/types/news'
 
 const HERO_COUNT = 5
 const POPULAR_COUNT = 3
+const SECTIONS: CategorySlug[] = ['nasional', 'ekonomi', 'olahraga', 'teknologi']
 
 /** One article with a photo for each category, newest first. */
 function pickPhotos(articles: News[]): News[] {
@@ -63,8 +68,21 @@ export function HomePage() {
         />
       )}
 
+      <Reveal>
+        <CategoryShortcuts />
+      </Reveal>
+
       {latest.status !== 'error' && <RecommendedNews articles={rest} />}
-      <SocialBanner photos={pickPhotos(rest ?? [])} />
+
+      {SECTIONS.map((slug, index) => (
+        <Reveal key={slug}>
+          <CategorySection slug={slug} excludeIds={heroIds} isReversed={index % 2 === 1} />
+        </Reveal>
+      ))}
+
+      <Reveal>
+        <SocialBanner photos={pickPhotos(rest ?? [])} />
+      </Reveal>
     </div>
   )
 }

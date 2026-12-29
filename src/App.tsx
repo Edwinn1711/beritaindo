@@ -1,13 +1,17 @@
+import { lazy } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { RootLayout } from '@/components/layout/RootLayout'
-import { BookmarksPage } from '@/pages/BookmarksPage'
-import { CategoryPage } from '@/pages/CategoryPage'
 import { CrashPage } from '@/pages/CrashPage'
 import { HomePage } from '@/pages/HomePage'
-import { NewsDetailPage } from '@/pages/NewsDetailPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { PrivacyPage, TermsPage } from '@/pages/PolicyPages'
-import { SearchPage } from '@/pages/SearchPage'
+
+// Each of these pages is a separate file that loads when it is first opened.
+const CategoryPage = lazy(() => import('@/pages/CategoryPage'))
+const NewsDetailPage = lazy(() => import('@/pages/NewsDetailPage'))
+const SearchPage = lazy(() => import('@/pages/SearchPage'))
+const BookmarksPage = lazy(() => import('@/pages/BookmarksPage'))
+const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
+const TermsPage = lazy(() => import('@/pages/TermsPage'))
 
 const router = createBrowserRouter([
   {

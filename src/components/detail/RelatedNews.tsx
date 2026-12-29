@@ -24,7 +24,7 @@ export function RelatedNews({ news }: { news: News }) {
         <SectionTitle title="Berita Terkait" />
         <Link
           to={`/category/${news.category}`}
-          className="grid h-13 shrink-0 place-items-center rounded-lg border border-primary-500 bg-primary-50 px-5 text-primary-800 transition-colors hover:bg-primary-100"
+          className="grid h-13 shrink-0 place-items-center rounded-lg border border-primary-500 bg-tint px-5 text-primary-800 transition-colors hover:bg-primary-100 dark:text-link dark:hover:bg-line"
         >
           Lihat Semua
         </Link>

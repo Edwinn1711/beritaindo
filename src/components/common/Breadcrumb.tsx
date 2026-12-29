@@ -5,12 +5,12 @@ import { Link } from 'react-router-dom'
 export function Breadcrumb({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-3 text-gray-1 xl:gap-x-4 xl:text-lg">
+      <ol className="flex flex-wrap items-center gap-x-3 text-ink xl:gap-x-4 xl:text-lg">
         {[{ label: 'Beranda', to: '/' }, ...items].map(({ label, to }, index) => (
           <li key={label} className="flex items-center gap-x-3 xl:gap-x-4">
-            {index > 0 && <ChevronRight aria-hidden="true" className="size-4 text-dark-400" />}
+            {index > 0 && <ChevronRight aria-hidden="true" className="size-4 text-muted" />}
             {to ? (
-              <Link to={to} className="flex items-center gap-3 hover:text-primary-700">
+              <Link to={to} className="flex items-center gap-3 hover:text-link">
                 {index === 0 && <House aria-hidden="true" className="size-4" />}
                 {label}
               </Link>

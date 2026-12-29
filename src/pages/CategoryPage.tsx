@@ -11,7 +11,7 @@ import { type Category, findCategory } from '@/constants/categories'
 import { useCategoryNews } from '@/hooks/useNews'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
-export function CategoryPage() {
+export default function CategoryPage() {
   const category = findCategory(useParams().slug)
   return category ? <CategoryNewsList category={category} /> : <NotFoundPage />
 }

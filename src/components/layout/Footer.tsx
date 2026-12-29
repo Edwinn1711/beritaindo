@@ -36,7 +36,7 @@ function LinkColumn({ title, links }: { title: string; links: { to: string; labe
 
 export function Footer() {
   return (
-    <footer className="bg-dark-600 text-white [&_:focus-visible]:outline-white">
+    <footer className="bg-dark-600 text-white dark:border-t dark:border-line dark:bg-dark-800 [&_:focus-visible]:outline-white">
       <div className="container-page grid gap-x-6 gap-y-12 py-12 sm:grid-cols-2 xl:grid-cols-[26.5rem_10.9rem_minmax(0,1fr)_21.2rem] xl:py-16">
         <div>
           <Logo size="lg" />
