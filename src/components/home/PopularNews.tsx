@@ -29,7 +29,7 @@ export function PopularNews({ title, note, articles }: PopularNewsProps) {
                   <span className="absolute -top-4 -left-3 z-10 grid size-9 place-items-center rounded-full bg-dark-700 dark:bg-primary-700 font-semibold text-white max-lg:-left-2">
                     {index + 1}
                   </span>
-                  <NewsImage src={news.image} className={THUMBNAIL} />
+                  <NewsImage src={news.image} size="thumb" className={THUMBNAIL} />
                   <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 xl:pb-3">
                     <h3 className="line-clamp-3 leading-[1.375] text-ink group-hover:text-link">
                       <Link to={`/news/${news.id}`} className="after:absolute after:inset-0">

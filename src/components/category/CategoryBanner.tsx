@@ -8,6 +8,7 @@ export function CategoryBanner({ category, image }: { category: Category; image?
       {image && (
         <NewsImage
           src={image}
+          size="large"
           priority
           className="absolute inset-y-0 right-0 -z-20 h-full w-full [&>img]:object-[50%_20%] sm:w-3/5"
         />

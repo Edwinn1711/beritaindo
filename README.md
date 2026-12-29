@@ -4,6 +4,14 @@ Portal berita Indonesia berbasis React. Dibuat untuk technical test Frontend Dev
 
 Situs ini sepenuhnya frontend: berita diambil langsung dari API publik oleh browser, tanpa backend, database, atau login.
 
+**Lihat situsnya: <https://beritaindo.vercel.app>**
+
+![Homepage BeritaIndo di layar desktop](docs/beranda.jpg)
+
+| Halaman kategori | Tampilan ponsel |
+| --- | --- |
+| <img src="docs/kategori.jpg" alt="Halaman kategori Ekonomi di layar desktop" width="560"> | <img src="docs/ponsel.jpg" alt="Homepage di layar ponsel dengan navigasi bawah" width="220"> |
+
 ## Fitur
 
 - Homepage dengan carousel berita utama yang bergeser otomatis, Berita Terpopuler, shortcut kategori, grid berita dengan pagination, dan section per kategori
@@ -52,6 +60,14 @@ Setiap kategori menggabungkan minimal dua sumber dari CNN Indonesia, CNBC Indone
 - Setiap request dibatasi 8 detik dan dicoba ulang sekali jika jaringan atau server gagal. Setelah itu feed yang sama diambil dari API cadangan.
 - Jika satu sumber gagal, sumber lain tetap tampil. Error hanya muncul jika semuanya gagal.
 - Hasil disimpan di memori selama 5 menit, dan berita ganda dibuang.
+
+### Pemuatan gambar
+
+Server gambar ANTARA News lambat, jadi ukuran foto disesuaikan agar pembaca tidak menunggu lama.
+
+- Setiap foto diminta dalam ukuran yang mendekati kotaknya. Aturannya ada di [`src/utils/imageSize.ts`](src/utils/imageSize.ts).
+- Foto besar menampilkan versi kecilnya dulu, lalu diganti versi tajam.
+- Carousel hanya memuat foto yang tampil dan satu foto berikutnya. Beritanya diambil bergantian dari setiap sumber.
 
 ### Batasan data
 

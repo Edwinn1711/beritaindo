@@ -63,6 +63,7 @@ export function ArticleContent({ news }: { news: News }) {
         <NewsImage
           src={news.image}
           alt={news.title}
+          size="large"
           priority
           className="aspect-[854/534] w-full rounded-[1.25rem]"
         />

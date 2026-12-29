@@ -19,11 +19,20 @@ const BUTTON =
 export function HeroCarousel({ articles }: { articles: News[] }) {
   const [index, setIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [settledIds, setSettledIds] = useState<ReadonlySet<string>>(new Set())
   const isReduced = useReducedMotion()
   if (articles.length === 0) return null
 
   const canPlay = articles.length > 1 && !isReduced
   const isPlaying = canPlay && !isPaused
+  // Only the photo on screen loads at first. The next one follows when it is done,
+  // so hidden slides never slow down the visible one.
+  const nextIndex = (index + 1) % articles.length
+  const isPhotoNeeded = (position: number) =>
+    position === index ||
+    settledIds.has(articles[position].id) ||
+    (position === nextIndex && settledIds.has(articles[index].id))
+
   const move = (step: number) =>
     setIndex((current) => (current + step + articles.length) % articles.length)
 
@@ -37,7 +46,8 @@ export function HeroCarousel({ articles }: { articles: News[] }) {
             key={news.id}
             news={news}
             isActive={position === index}
-            isFirst={position === 0}
+            hasPhoto={isPhotoNeeded(position)}
+            onPhotoSettled={() => setSettledIds((ids) => new Set(ids).add(news.id))}
             label={`${position + 1} dari ${articles.length}`}
           />
         ))}
@@ -104,11 +114,13 @@ export function HeroCarousel({ articles }: { articles: News[] }) {
 interface HeroSlideProps {
   news: News
   isActive: boolean
-  isFirst: boolean
+  /** False keeps the space of the photo without loading it. */
+  hasPhoto: boolean
+  onPhotoSettled: () => void
   label: string
 }
 
-function HeroSlide({ news, isActive, isFirst, label }: HeroSlideProps) {
+function HeroSlide({ news, isActive, hasPhoto, onPhotoSettled, label }: HeroSlideProps) {
   return (
     <div
       role="group"
@@ -120,7 +132,18 @@ function HeroSlide({ news, isActive, isFirst, label }: HeroSlideProps) {
       }`}
     >
       <div className={IMAGE_BOX}>
-        <NewsImage src={news.image} alt={news.title} priority={isFirst} className={IMAGE} />
+        {hasPhoto ? (
+          <NewsImage
+            src={news.image}
+            alt={news.title}
+            size="large"
+            priority={isActive}
+            onSettled={onPhotoSettled}
+            className={IMAGE}
+          />
+        ) : (
+          <div className={`bg-line ${IMAGE}`} />
+        )}
         <span className="absolute top-4 left-4 rounded-full bg-primary-700 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm">
           {findCategory(news.category)?.label}
         </span>

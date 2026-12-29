@@ -107,7 +107,7 @@ function SectionLayout({ slug, isReversed, lead, rows }: SectionLayoutProps) {
 function LeadStory({ news }: { news: News }) {
   return (
     <article className={`group relative isolate flex items-end overflow-hidden bg-dark-700 ${LEAD}`}>
-      <NewsImage src={news.image} className="absolute inset-0 -z-20" />
+      <NewsImage src={news.image} size="large" className="absolute inset-0 -z-20" />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/55 via-45% to-transparent" />
       <div className="p-6 text-white sm:p-8">
         <h3 className="line-clamp-3 text-[1.375rem] leading-[1.35] sm:text-[1.75rem]">
@@ -132,7 +132,7 @@ function LeadStory({ news }: { news: News }) {
 function RowStory({ news }: { news: News }) {
   return (
     <article className="group relative flex items-center gap-4 sm:gap-6">
-      <NewsImage src={news.image} className={THUMBNAIL} />
+      <NewsImage src={news.image} size="thumb" className={THUMBNAIL} />
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
         <h3 className="line-clamp-3 font-sans leading-[1.5] font-semibold text-ink group-hover:text-link sm:text-lg">
           <Link to={`/news/${news.id}`} className="after:absolute after:inset-0">

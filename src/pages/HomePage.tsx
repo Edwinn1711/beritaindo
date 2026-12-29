@@ -11,6 +11,7 @@ import type { CategorySlug } from '@/constants/categories'
 import { SITE_NAME, SITE_TAGLINE } from '@/constants/site'
 import { useCategoryNews, useTopNews } from '@/hooks/useNews'
 import type { News } from '@/types/news'
+import { mixSources } from '@/utils/mixSources'
 
 const HERO_COUNT = 5
 const POPULAR_COUNT = 3
@@ -32,7 +33,7 @@ export function HomePage() {
   const { state: top } = useTopNews()
 
   const articles = latest.status === 'success' ? latest.data.articles : undefined
-  const hero = articles?.filter(({ image }) => image).slice(0, HERO_COUNT)
+  const hero = articles && mixSources(articles.filter(({ image }) => image), HERO_COUNT)
   const heroIds = new Set(hero?.map(({ id }) => id))
   const rest = articles?.filter(({ id }) => !heroIds.has(id))
 
